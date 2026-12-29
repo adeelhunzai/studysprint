@@ -1,0 +1,36 @@
+# StudySprint
+
+A small flashcard app. Create a deck, add cards, and study them with Leitner boxes: a right answer moves a card up a box (up to 5), and a wrong answer sends it back to box 1.
+
+- [PRD](.scratch/studysprint/spec.md)
+- [Tickets](.scratch/studysprint/issues)
+
+Built with Next.js, Tailwind, Supabase Postgres and Vitest.
+
+## Run it locally
+
+1. Install packages: `npm install`
+2. Create a Supabase project and run [supabase/schema.sql](supabase/schema.sql) in its SQL Editor.
+3. Create `.env.local` in this folder. Git ignores it, so keep it that way.
+
+   ```
+   SUPABASE_URL=your project URL
+   SUPABASE_SECRET_KEY=your secret key
+   ```
+
+4. Start the app with `npm run dev` and open http://localhost:3000.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the tests |
+| `npm run lint` | Checks code style |
+| `npm run typecheck` | Checks types |
+| `npm run build` | Builds for production |
+
+## Deploy
+
+Import the repo into Vercel and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` as environment variables. Every push to `main` deploys.
+
+There is no login, so anyone with the URL sees the same decks. Don't store private information in them.
