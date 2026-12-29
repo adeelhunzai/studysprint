@@ -2,6 +2,7 @@
 
 A small flashcard app. Create a deck, add cards, and study them with Leitner boxes: a right answer moves a card up a box (up to 5), and a wrong answer sends it back to box 1.
 
+- [Live app](https://studysprint-gamma-two.vercel.app)
 - [PRD](.scratch/studysprint/spec.md)
 - [Tickets](.scratch/studysprint/issues)
 
