@@ -1,8 +1,9 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { insertCard } from "@/lib/cards";
+import { insertCard, moveCard } from "@/lib/cards";
 import { insertDeck } from "@/lib/decks";
+import { isBox, nextBox } from "@/lib/leitner";
 import { validateCard, validateDeckName, type CardErrors, type CardText } from "@/lib/validation";
 
 export type DeckFormState = { name: string; error?: string };
@@ -48,4 +49,17 @@ export async function addCard(
   }
   refresh();
   return { front: "", back: "", errors: {} };
+}
+
+/** Saves one study answer. Returns false if it wasn't saved, so the student can retry. */
+export async function gradeCard(cardId: string, box: number, correct: boolean): Promise<boolean> {
+  if (typeof cardId !== "string" || !isBox(box) || typeof correct !== "boolean") return false;
+  try {
+    await moveCard(cardId, box, nextBox(box, correct));
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+  refresh();
+  return true;
 }

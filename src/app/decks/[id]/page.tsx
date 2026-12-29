@@ -14,6 +14,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     <main>
       <Link href="/">All decks</Link>
       <h1>{deck.name}</h1>
+      {cards.length > 0 && <Link href={`/decks/${deck.id}/study`}>Study this deck</Link>}
       <h2>Add a card</h2>
       <CardForm deckId={deck.id} />
       <h2>Cards</h2>
