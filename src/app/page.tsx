@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { DeckForm } from "@/components/DeckForm";
 import { listDecks } from "@/lib/decks";
@@ -16,7 +17,9 @@ export default async function HomePage() {
       ) : (
         <ul>
           {decks.map((deck) => (
-            <li key={deck.id}>{deck.name}</li>
+            <li key={deck.id}>
+              <Link href={`/decks/${deck.id}`}>{deck.name}</Link>
+            </li>
           ))}
         </ul>
       )}
