@@ -1,1 +1,78 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #faf7f1;
+  --color-card: #ffffff;
+  --color-ink: #23211d;
+  --color-muted: #625d53;
+  --color-line: #d9d3c6;
+  --color-accent: #2a3fb8;
+  --color-accent-deep: #1f3090;
+  --color-problem: #a1232b;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-paper font-sans text-lg leading-normal text-ink;
+  }
+  h1 {
+    @apply text-4xl leading-tight font-bold tracking-tight text-balance wrap-anywhere;
+  }
+  h2 {
+    @apply text-xl font-bold;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-accent;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto flex w-full max-w-2xl flex-col gap-8 px-5 py-8 sm:py-14;
+  }
+  .button {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg border-2 px-5 font-bold aria-disabled:cursor-default aria-disabled:opacity-60;
+  }
+  .button-solid {
+    @apply border-accent bg-accent text-white hover:border-accent-deep hover:bg-accent-deep;
+  }
+  .button-outline {
+    @apply border-ink bg-card text-ink hover:bg-line/40;
+  }
+  .text-link {
+    @apply inline-flex min-h-11 items-center self-start text-accent underline underline-offset-4 hover:text-accent-deep;
+  }
+  .field {
+    @apply w-full rounded-lg border-2 border-muted/60 bg-card px-3 py-2.5 aria-invalid:border-problem;
+  }
+  .problem {
+    @apply text-base text-problem empty:hidden;
+  }
+}
+
+/* The study card: both faces share one grid cell, so the card fits the longer one. */
+.flip {
+  perspective: 1200px;
+}
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.flip-inner[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}

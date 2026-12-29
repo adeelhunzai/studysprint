@@ -12,9 +12,9 @@ export default async function StudyPage({ params }: PageProps<"/decks/[id]/study
   const cards = studyOrder(await listCards(deck.id));
 
   return (
-    <main>
-      <Link href={`/decks/${deck.id}`}>Back to deck</Link>
-      <h1>{deck.name}</h1>
+    <main className="page">
+      <Link href={`/decks/${deck.id}`} className="text-link -mb-6">Back to deck</Link>
+      <h1 className="text-2xl">{deck.name}</h1>
       {cards.length === 0 ? (
         <p>This deck has no cards. Add a card first, then come back to study.</p>
       ) : (
