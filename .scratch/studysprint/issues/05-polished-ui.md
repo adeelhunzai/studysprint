@@ -4,12 +4,12 @@
 
 **Blocked by:** 04 (Study mode with Leitner boxes).
 
-**Status:** ready-for-agent
+**Status:** done
 
 **PRD:** AC19
 
-- [ ] The study card flips to show its answer, and doesn't animate when reduced motion is set
-- [ ] A 200-character card is readable without overflowing
-- [ ] Every screen works at 375 px wide with no sideways scrolling
-- [ ] Every action works by keyboard, with visible focus
-- [ ] All existing tests still pass
+- [x] The study card flips to show its answer, and doesn't animate when reduced motion is set
+- [x] A 200-character card is readable without overflowing
+- [x] Every screen works at 375 px wide with no sideways scrolling
+- [x] Every action works by keyboard, with visible focus
+- [x] All existing tests still pass
