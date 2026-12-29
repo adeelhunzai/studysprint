@@ -1,4 +1,4 @@
--- StudySprint tables. Run once in Supabase: SQL Editor > New query > Run.
+-- StudySprint tables.
 
 create table decks (
   id uuid primary key default gen_random_uuid(),
