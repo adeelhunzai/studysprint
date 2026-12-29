@@ -10,7 +10,14 @@ Built with Next.js, Tailwind, Supabase Postgres and Vitest.
 ## Run it locally
 
 1. Install packages: `npm install`
-2. Create a Supabase project and run [supabase/schema.sql](supabase/schema.sql) in its SQL Editor.
+2. Create a Supabase project, then create the tables from [supabase/migrations](supabase/migrations):
+
+   ```
+   npx supabase login
+   npx supabase link --project-ref YOUR-PROJECT-REF
+   npx supabase db push
+   ```
+
 3. Create `.env.local` in this folder. Git ignores it, so keep it that way.
 
    ```
